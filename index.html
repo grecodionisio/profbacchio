@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- favicon con path relativo -->
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>ProfBacchio</title>
+    <!-- PWA manifest con path relativo -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- In dev va bene il path assoluto a src/ (Vite lo gestisce) -->
+    <script type="module" src="/src/main.jsx"></script>
+    <!-- Registrazione Service Worker con path relativo (va bene per Pages) -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+      }
+    </script>
+  </body>
+</html>
+
